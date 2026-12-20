@@ -34,14 +34,13 @@ ARTEX is an advanced web application security analysis platform that automates r
 ### Prerequisites
 - Python 3.8+
 - Nmap (system installation)
-- Redis (for job queueing - optional)
 
 ```bash
 # Ubuntu/Debian
-sudo apt-get install nmap wkhtmltopdf
+sudo apt-get install nmap
 
 # macOS
-brew install nmap wkhtmltopdf
+brew install nmap
 ```
 
 Setup
