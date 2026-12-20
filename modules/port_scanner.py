@@ -6,7 +6,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 class PortScanner:
     def __init__(self):
-        self.nm = nmap.PortScanner()
+        # nmap is optional: without it, scan_target falls back to a socket scan
+        try:
+            self.nm = nmap.PortScanner()
+        except nmap.PortScannerError as e:
+            print(f"nmap not available, using socket scanning only: {e}")
+            self.nm = None
         self.risky_ports = {
             22: ('high', 'SSH', 'Brute force, weak credentials'),
             21: ('high', 'FTP', 'Anonymous auth, data leaks'),
@@ -51,6 +56,8 @@ class PortScanner:
         
         # Try nmap first, but always fall back to socket scanning
         nmap_result = None
+        if self.nm is None:
+            return self._basic_port_check(clean_target, ports)
         try:
             # Use basic TCP scan that doesn't require root
             scan_args = '-sT --open --host-timeout 3s --max-rtt-timeout 1s -T4'  # TCP connect scan with timeout
@@ -77,7 +84,7 @@ class PortScanner:
         # Parse ports string
         if '-' in ports:
             start, end = map(int, ports.split('-'))
-            port_list = range(start, min(end + 1, 51))  # Limit to 50 ports max
+            port_list = range(start, min(end, start + 49) + 1)  # Limit to 50 ports max
         else:
             port_list = [int(p) for p in ports.split(',') if p.strip()]
     
