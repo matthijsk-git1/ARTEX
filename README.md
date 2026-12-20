@@ -60,33 +60,18 @@ pip install -r requirements.txt
 ```
 Configuration
 
-U need to add your GROQ api key in the AI_analyst.py script (U can do this here : https://console.groq.com/keys ) , here :
+The AI analysis needs a Groq API key (get one at https://console.groq.com/keys). Without a key, ARTEX falls back to rule-based analysis.
+
+Put the key in a `.env` file in the project root. `.env` is listed in `.gitignore`, so the key stays out of git:
 
 ```bash
+echo "GROQ_API_KEY=your_key_here" > .env
+```
 
-# AI_analyst.py
-import requests
-import json
-from typing import Dict, List, Optional
-import logging
-from datetime import datetime
-import time
+Or set it as an environment variable before you start the app:
 
-class AIAnalyst:
-    def __init__(self, groq_api_key: str = None):
-        """
-        Initialize the AI analyst with Groq API integration
-        
-        Args:
-            groq_api_key: Optional Groq API key (if not provided, will use rule-based analysis only)
-        """
-        self.groq_api_key = "Add here your GROQ_API_KEY"
-        self.logger = logging.getLogger(__name__)
-        
-        # Set up logging
-        logging.basicConfig(level=logging.INFO)
-        ......
-        
+```bash
+export GROQ_API_KEY=your_key_here
 ```
 
 Usage

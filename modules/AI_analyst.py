@@ -1,4 +1,5 @@
 # AI_analyst.py
+import os
 import requests
 import json
 from typing import Dict, List, Optional
@@ -14,7 +15,8 @@ class AIAnalyst:
         Args:
             groq_api_key: Optional Groq API key (if not provided, will use rule-based analysis only)
         """
-        self.groq_api_key = "" #Add your groq_api_key here
+        # Use the key passed in, or else the GROQ_API_KEY environment variable
+        self.groq_api_key = groq_api_key or os.getenv("GROQ_API_KEY", "")
         self.logger = logging.getLogger(__name__)
         
         # Set up logging

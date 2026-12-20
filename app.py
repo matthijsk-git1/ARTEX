@@ -15,6 +15,10 @@ from modules.AI_analyst import AIAnalyst
 from utils.reporting import ReportGenerator
 from utils.helpers import validate_domain, sanitize_domain
 import os
+from dotenv import load_dotenv
+
+# Read settings such as GROQ_API_KEY from a .env file, if there is one
+load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.urandom(24)
